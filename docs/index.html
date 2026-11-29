@@ -28,6 +28,18 @@
     --slot-0: #2a78d6;
     --slot-1: #1baf7a;
     --slot-2: #4a3aa7;
+    --slot-3: #d98200;
+    --slot-4: #8f5a2c;
+    --slot-5: #c2459b;
+    --slot-6: #0f8f9e;
+    --slot-7: #6b8e23;
+    --slot-8: #5d6d7e;
+    --slot-9: #b8860b;
+    --slot-10: #1f4e9c;
+    --slot-11: #d35400;
+    --slot-12: #7a3e9d;
+    --slot-13: #2e8b57;
+    --slot-14: #a0522d;
     --chip-bg: #f1f0ec;
     --chip-bg-hover: #e8e7e2;
     --tooltip-bg: #fcfcfb;
@@ -54,6 +66,18 @@
       --slot-0: #3987e5;
       --slot-1: #199e70;
       --slot-2: #9085e9;
+      --slot-3: #f0a030;
+      --slot-4: #c98b5a;
+      --slot-5: #e070bd;
+      --slot-6: #3fc0cf;
+      --slot-7: #9cc04a;
+      --slot-8: #9aa8b6;
+      --slot-9: #e0b84a;
+      --slot-10: #6f9fe8;
+      --slot-11: #f07a3a;
+      --slot-12: #b07fd0;
+      --slot-13: #5cc28a;
+      --slot-14: #d08a6a;
       --chip-bg: #242423;
       --chip-bg-hover: #2e2e2c;
       --tooltip-bg: #222221;
@@ -78,6 +102,18 @@
     --slot-0: #3987e5;
     --slot-1: #199e70;
     --slot-2: #9085e9;
+    --slot-3: #f0a030;
+    --slot-4: #c98b5a;
+    --slot-5: #e070bd;
+    --slot-6: #3fc0cf;
+    --slot-7: #9cc04a;
+    --slot-8: #9aa8b6;
+    --slot-9: #e0b84a;
+    --slot-10: #6f9fe8;
+    --slot-11: #f07a3a;
+    --slot-12: #b07fd0;
+    --slot-13: #5cc28a;
+    --slot-14: #d08a6a;
     --chip-bg: #242423;
     --chip-bg-hover: #2e2e2c;
     --tooltip-bg: #222221;
@@ -222,7 +258,7 @@
 
   <section id="trajectories">
     <h2>Net approval by months in office</h2>
-    <p class="sub-h">Smoothed readings by days in office. Trump's second term is in red. Pick up to three presidencies to compare, and hover a grey line to identify it. The vertical rule marks day 660, the date of the latest poll.</p>
+    <p class="sub-h">Smoothed readings by days in office. Trump's second term is in red. Pick any presidencies to compare, as many as you like, and hover a grey line to identify it. The vertical rule marks day 660, the date of the latest poll.</p>
     <div class="controls">
       <div class="control-group">
         <span class="control-label">Compare with</span>
@@ -402,7 +438,7 @@
   for (let d = 0; d <= HORIZON + 0.01; d += STEP) GRID.push(d);
   const ANCHOR_IDX = Math.floor(ANCHOR / STEP);
   const MONTH = 30.4375;
-  const MAX_PINNED = 3;
+  const MAX_PINNED = 15;
   const SUM = {};
   DATA.summary.forEach(function (r) { SUM[r.key] = r; });
   const LOWS = DATA.lows;
