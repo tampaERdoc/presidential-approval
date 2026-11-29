@@ -1,0 +1,781 @@
+<title>Presidential Approval Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f4f4f1;
+    --surface: #fcfcfb;
+    --ink: #0b0b0b;
+    --ink-2: #52514e;
+    --muted: #7d7c76;
+    --grid: #e1e0d9;
+    --baseline: #c3c2b7;
+    --hairline: rgba(11, 11, 11, 0.10);
+    --context: #bdbcb4;
+    --context-hover: #7d7c76;
+    --lows-ctx: #8f8e88;
+    --subject: #e34948;
+    --subject-wash: rgba(227, 73, 72, 0.06);
+    --slot-0: #2a78d6;
+    --slot-1: #1baf7a;
+    --slot-2: #4a3aa7;
+    --chip-bg: #f1f0ec;
+    --chip-bg-hover: #e8e7e2;
+    --tooltip-bg: #fcfcfb;
+    --focus: #2a78d6;
+    --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --page: #0d0d0d;
+      --surface: #1a1a19;
+      --ink: #ffffff;
+      --ink-2: #c3c2b7;
+      --muted: #8f8e88;
+      --grid: #2c2c2a;
+      --baseline: #383835;
+      --hairline: rgba(255, 255, 255, 0.10);
+      --context: #4d4d4a;
+      --context-hover: #a09f98;
+      --lows-ctx: #8a8983;
+      --subject: #e66767;
+      --subject-wash: rgba(230, 103, 103, 0.08);
+      --slot-0: #3987e5;
+      --slot-1: #199e70;
+      --slot-2: #9085e9;
+      --chip-bg: #242423;
+      --chip-bg-hover: #2e2e2c;
+      --tooltip-bg: #222221;
+      --focus: #3987e5;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --ink: #ffffff;
+    --ink-2: #c3c2b7;
+    --muted: #8f8e88;
+    --grid: #2c2c2a;
+    --baseline: #383835;
+    --hairline: rgba(255, 255, 255, 0.10);
+    --context: #4d4d4a;
+    --context-hover: #a09f98;
+    --lows-ctx: #8a8983;
+    --subject: #e66767;
+    --subject-wash: rgba(230, 103, 103, 0.08);
+    --slot-0: #3987e5;
+    --slot-1: #199e70;
+    --slot-2: #9085e9;
+    --chip-bg: #242423;
+    --chip-bg-hover: #2e2e2c;
+    --tooltip-bg: #222221;
+    --focus: #3987e5;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-block: 32px 56px; padding-inline: 20px; }
+  @media (max-width: 560px) { .wrap { padding-inline: 16px; padding-block: 20px 40px; } }
+
+  header { max-width: 780px; }
+  .eyebrow { font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 14px; text-wrap: balance; }
+  .dek { font-size: 18px; color: var(--ink-2); margin: 0; max-width: 66ch; }
+  .dek b { color: var(--ink); font-weight: 600; }
+  .stamp { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 26px 0 8px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr; } }
+  .stat { background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .stat .label { font-size: 13px; color: var(--ink-2); }
+  .stat .value { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.02em; margin-top: 2px; }
+  .stat .value.subject { color: var(--subject); }
+  .stat .sub { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+
+  section { margin-top: 36px; }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.25; margin: 0 0 4px; letter-spacing: -0.01em; text-wrap: balance; }
+  .sub-h { color: var(--ink-2); margin: 0 0 14px; font-size: 15px; max-width: 72ch; }
+  .note-line { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .note-line:empty { display: none; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-start; margin-bottom: 14px; }
+  .control-group { display: flex; flex-direction: column; gap: 6px; }
+  .control-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600; font-family: var(--font-display); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { appearance: none; border: 1px solid transparent; background: var(--chip-bg); color: var(--ink); font: inherit; font-size: 13px; line-height: 1; padding: 6px 10px 6px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  .chip:hover { background: var(--chip-bg-hover); }
+  .chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .chip .key { width: 14px; height: 0; border-top: 2px solid var(--context); border-radius: 2px; flex: none; }
+  .chip[aria-pressed="true"] { border-color: var(--hairline); font-weight: 600; }
+  .chip[aria-pressed="true"] .key { border-top-width: 3px; }
+  .chip.subject { cursor: default; }
+  .chip.subject .key { border-top-color: var(--subject); border-top-width: 3px; }
+  .seg { display: inline-flex; border: 1px solid var(--hairline); border-radius: 6px; overflow: hidden; background: var(--surface); }
+  .seg button { appearance: none; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 13px; padding: 7px 12px; cursor: pointer; border-right: 1px solid var(--hairline); }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--chip-bg-hover); color: var(--ink); font-weight: 600; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+  .chart-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; padding: 14px 10px 8px; position: relative; }
+  .chart-title { font-family: var(--font-display); font-weight: 600; font-size: 15px; margin: 0 0 2px 8px; }
+  .chart-sub { font-size: 13px; color: var(--ink-2); margin: 0 0 6px 8px; }
+  .chart-wrap { position: relative; width: 100%; }
+  .chart-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart-wrap svg:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+  svg text { font-family: var(--font-body); }
+  .axis-text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .axis-title { fill: var(--muted); font-size: 12px; }
+  .zone-text { fill: var(--ink-2); font-size: 12px; font-weight: 600; }
+  .anchor-text { fill: var(--ink-2); font-size: 12px; font-weight: 600; }
+  .dlabel { fill: var(--ink); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .dlabel .val { font-variant-numeric: tabular-nums; }
+  .ctx { fill: none; stroke: var(--context); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .ctx.hover { stroke: var(--context-hover); stroke-width: 2.25; }
+  .hl { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .hl.subject { stroke-width: 3; }
+  .rank-label { fill: var(--ink); font-size: 13px; }
+  .rank-party { fill: var(--muted); font-size: 12px; }
+  .rank-val { fill: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rank-bar.lift, .low-mark.lift { filter: brightness(0.85); }
+  .low-note { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .legend-text { fill: var(--ink-2); font-size: 12px; }
+  .tooltip { position: absolute; pointer-events: none; z-index: 3; background: var(--tooltip-bg); color: var(--ink); border: 1px solid var(--hairline); border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,0.12); padding: 8px 10px; font-size: 13px; min-width: 170px; max-width: 280px; line-height: 1.35; }
+  .tooltip .tt-head { color: var(--ink-2); font-size: 12px; margin-bottom: 6px; }
+  .tooltip .tt-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+  .tooltip .tt-key { width: 14px; height: 0; border-top: 2.5px solid var(--context); border-radius: 2px; flex: none; }
+  .tooltip .tt-val { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 38px; }
+  .tooltip .tt-name { color: var(--ink-2); }
+  .tooltip .tt-div { border-top: 1px solid var(--hairline); margin: 5px 0 3px; }
+  .tooltip .tt-note { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--hairline); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  th { font-family: var(--font-display); font-weight: 600; font-size: 12px; color: var(--ink-2); letter-spacing: 0.02em; background: var(--surface); }
+  th.l, td.l { text-align: left; }
+  tr:last-child td { border-bottom: 0; }
+  td.name { font-weight: 600; }
+  td.dim { color: var(--muted); }
+  tr.subject td { background: var(--subject-wash); }
+  td .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; background: var(--context); }
+  td .party { color: var(--muted); font-weight: 400; margin-left: 5px; font-size: 12px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--ink-2); font-size: 14px; }
+  summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .notes { max-width: 72ch; color: var(--ink-2); font-size: 15px; }
+  .notes p { margin: 0 0 10px; }
+  .notes b { color: var(--ink); font-weight: 600; }
+  .sources { font-size: 14px; color: var(--ink-2); max-width: 72ch; }
+  .sources p { margin: 0 0 6px; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--baseline); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) { .chip, .seg button { transition: background-color 120ms ease; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Presidential job approval · 1941 to {{YEAR}}</p>
+    <h1>Net approval of every president since 1941 at the same point in the term</h1>
+    <p class="dek">{{DEK}}</p>
+    <p class="stamp">Updated {{BUILT}}. Data through {{AS_OF_LONG}}. Rebuilt every Monday from the American Presidency Project tables.</p>
+  </header>
+
+  <div class="stats" aria-label="Headline figures">
+    <div class="stat">
+      <span class="label">{{TILE1_LABEL}}</span>
+      <span class="value subject">{{TILE1_VALUE}}</span>
+      <span class="sub">{{TILE1_SUB}}</span>
+    </div>
+    <div class="stat">
+      <span class="label">{{TILE2_LABEL}}</span>
+      <span class="value">{{TILE2_VALUE}}</span>
+      <span class="sub">{{TILE2_SUB}}</span>
+    </div>
+    <div class="stat">
+      <span class="label">{{TILE3_LABEL}}</span>
+      <span class="value subject">{{TILE3_VALUE}}</span>
+      <span class="sub">{{TILE3_SUB}}</span>
+    </div>
+  </div>
+
+  <section id="trajectories">
+    <h2>Net approval by months in office</h2>
+    <p class="sub-h">Smoothed readings by days in office. Trump's second term is in red. Pick up to three presidencies to compare, and hover a grey line to identify it. The vertical rule marks day {{ANCHOR}}, the date of the latest poll.</p>
+    <div class="controls">
+      <div class="control-group">
+        <span class="control-label">Compare with</span>
+        <div class="chips" id="chips" role="group" aria-label="Presidencies to highlight"></div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">Measure</span>
+        <div class="seg" id="metric" role="group" aria-label="Measure">
+          <button type="button" id="m-net" data-metric="net" aria-pressed="true">Net approval</button>
+          <button type="button" id="m-app" data-metric="app" aria-pressed="false">Approve</button>
+          <button type="button" id="m-dis" data-metric="dis" aria-pressed="false">Disapprove</button>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <p class="chart-title" id="main-title">Net approval rating, percentage points</p>
+      <p class="chart-sub" id="main-sub">Approve minus disapprove.</p>
+      <div class="chart-wrap" id="main-wrap">
+        <svg id="main-svg" role="img" tabindex="0" aria-labelledby="main-title" aria-describedby="main-desc"></svg>
+        <p id="main-desc" class="visually-hidden">Line chart of net approval by days in office for sixteen presidencies since 1941. Use the left and right arrow keys to read values along the chart. The same values are in the tables below.</p>
+        <div class="tooltip" id="main-tip" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranking">
+    <h2>Net approval at day {{ANCHOR}} of each presidency</h2>
+    <p class="sub-h" id="rank-sub">Smoothed net approval at the same point in the term. Click a bar to add that presidency to the chart above.</p>
+    <div class="chart-card">
+      <div class="chart-wrap" id="rank-wrap">
+        <svg id="rank-svg" role="img" aria-labelledby="rank-title" aria-describedby="rank-desc"></svg>
+        <p id="rank-title" class="visually-hidden">Ranked net approval at day {{ANCHOR}}</p>
+        <p id="rank-desc" class="visually-hidden">Horizontal bars from a zero line. The values are listed in the table below.</p>
+        <div class="tooltip" id="rank-tip" hidden></div>
+      </div>
+    </div>
+    <p class="note-line">{{OUT_OF_OFFICE}}</p>
+  </section>
+
+  <section id="lows">
+    <h2>Lowest net approval reached in each presidency</h2>
+    <p class="sub-h">Whole tenure, sorted by the lowest smoothed reading. The filled dot is the lowest smoothed reading and the open dot is the single worst poll. Trump's second term runs through {{AS_OF_LONG}}. Click a row to add that presidency to the charts above.</p>
+    <div class="chart-card">
+      <div class="chart-wrap" id="lows-wrap">
+        <svg id="lows-svg" role="img" aria-labelledby="lows-title" aria-describedby="lows-desc"></svg>
+        <p id="lows-title" class="visually-hidden">Lowest net approval reached in each presidency since 1941</p>
+        <p id="lows-desc" class="visually-hidden">Dot chart with the lowest smoothed reading and the worst single poll for each presidency. The values are listed in the table below.</p>
+        <div class="tooltip" id="lows-tip" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="log">
+    <h2>Weekly update log</h2>
+    <p class="sub-h">One row per Monday update for Trump's second term. Rows marked backfilled were computed later from the same polls.</p>
+    <div class="table-wrap">
+      <table id="log-table">
+        <thead>
+          <tr>
+            <th class="l">Update</th>
+            <th class="l">Data through</th>
+            <th>Day</th>
+            <th>Net</th>
+            <th>Change</th>
+            <th>Approve</th>
+            <th>Disapprove</th>
+            <th>Rank</th>
+            <th>Polls</th>
+            <th>Lowest smoothed</th>
+            <th class="l">Note</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tables">
+    <h2>Data tables</h2>
+    <p class="sub-h">Smoothed values at day {{ANCHOR}}, the single poll nearest that day, and how far each presidency had moved from its first reading.</p>
+    <div class="table-wrap">
+      <table id="summary-table">
+        <thead>
+          <tr>
+            <th class="l">#</th>
+            <th class="l">Presidency</th>
+            <th class="l">Day {{ANCHOR}} falls on</th>
+            <th>Approve</th>
+            <th>Disapprove</th>
+            <th>Net</th>
+            <th class="l">Nearest poll</th>
+            <th>Poll app / dis</th>
+            <th>First poll net</th>
+            <th>Change</th>
+            <th>Lowest poll to that point</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <details>
+      <summary>Lowest readings in each presidency</summary>
+      <div class="table-wrap" style="margin-top:10px">
+        <table id="lows-table">
+          <thead>
+            <tr>
+              <th class="l">Presidency</th>
+              <th>Lowest smoothed</th>
+              <th class="l">When</th>
+              <th>Worst poll</th>
+              <th>Approve / disapprove</th>
+              <th class="l">When</th>
+              <th>Month</th>
+              <th class="l">Pollster</th>
+              <th>Polls</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Net approval by months in office, all presidencies</summary>
+      <div class="table-wrap" style="margin-top:10px">
+        <table id="traj-table">
+          <thead><tr id="traj-head"></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Polls behind Trump's second-term line, by pollster</summary>
+      <div class="table-wrap" style="margin-top:10px">
+        <table id="pollster-table">
+          <thead><tr><th class="l">Pollster</th><th>Polls</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="notes">
+    <h2>Method and caveats</h2>
+    <div class="notes">
+      <p><b>Comparison point.</b> Each presidency is read at the same number of days after it began. Day {{ANCHOR}} is the date the latest second-term poll finished fieldwork, {{AS_OF_LONG}}. For presidents who took office mid-term, the count starts on the day they were sworn in. Roosevelt appears from his third term, which began in January 1941. A presidency whose term had ended by this point is left out of the ranking.</p>
+      <p><b>Historical series.</b> Gallup's approve and disapprove question, as compiled by the American Presidency Project at UC Santa Barbara, for every presidency from Roosevelt through Biden. Each line is a local-linear smooth of the individual polls, using a Gaussian kernel of at least 35 days that widens where polling was sparse. Lines start at the first poll of each term, so Roosevelt's begins in July 1941 and Truman's in June 1945. The archive covers Roosevelt only through December 1943.</p>
+      <p><b>Trump's second term.</b> Gallup ended its presidential approval series in early 2026. The red line uses Gallup through December 2025 and, after that, the polls of all adults that the American Presidency Project compiles, {{N_POLLS}} polls in all from {{POLLSTERS}}. Rows whose approve, disapprove and unsure shares do not add to between 95 and 102 percent are treated as typing errors and left out ({{N_EXCLUDED}} rows across all presidencies so far).</p>
+      <p><b>Poll averages.</b> When this page was first built on September 16, 2026, the second-term series here read −26, the same as the Economist's tracker that day. The Economist's own averages put Trump's first term at −10 and Biden at −9 at that point, while Gallup alone had them at −13 and −14. Averages ran a few points less negative than Gallup for both, so the Gallup-based history is, if anything, generous to the current term.</p>
+      <p><b>Week-to-week movement.</b> The latest value sits at the end of the line, where the smooth has polls on one side only. It moves more from one week to the next than points in the middle of a term, and it is revised as later polls arrive. Moves of a few points in a week are common and often partly reverse.</p>
+      <p><b>Undecided respondents.</b> Fewer people now say they have no opinion. About 15 percent of Gallup respondents were unsure in the 1940s and 1950s, against 5 percent or fewer in most recent polls. Net approval spreads wider today as a result, which is why the Approve and Disapprove views are worth a look.</p>
+      <p><b>Updates.</b> A scheduled task rebuilds this page every Monday morning from the latest American Presidency Project tables and adds a row to the weekly log. When no new second-term polls have been added, the page is left as it is.</p>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <div class="sources">
+      <p>The American Presidency Project, UC Santa Barbara, <a href="https://www.presidency.ucsb.edu/statistics/data/presidential-job-approval" target="_blank" rel="noopener">Presidential Job Approval</a>, Gallup data compiled by Gerhard Peters, including the <a href="https://www.presidency.ucsb.edu/statistics/data/donald-j-trump-2nd-term-public-approval" target="_blank" rel="noopener">second-term Trump page</a> with the polls compiled after Gallup's series ended.</p>
+      <p>The Economist, <a href="https://www.economist.com/interactive/trump-approval-tracker" target="_blank" rel="noopener">Trump approval tracker</a>, for the September 16, 2026 comparison.</p>
+      <p>On the end of Gallup's series, <a href="https://www.axios.com/2026/02/11/gallup-ends-presidential-approval-rating" target="_blank" rel="noopener">Axios, February 11, 2026</a>, and <a href="https://www.cnn.com/2026/02/12/politics/gallup-presidential-tracking-poll-approval" target="_blank" rel="noopener">CNN, February 12, 2026</a>.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const DATA = __DATA__;
+  const ORDER = DATA.order;
+  const S = DATA.series;
+  const SUBJECT = DATA.subject;
+  const ANCHOR = DATA.anchor;
+  const HORIZON = DATA.horizon;
+  const STEP = DATA.step;
+  const GRID = [];
+  for (let d = 0; d <= HORIZON + 0.01; d += STEP) GRID.push(d);
+  const ANCHOR_IDX = Math.floor(ANCHOR / STEP);
+  const MONTH = 30.4375;
+  const MAX_PINNED = 3;
+  const SUM = {};
+  DATA.summary.forEach(function (r) { SUM[r.key] = r; });
+  const LOWS = DATA.lows;
+  const LOW = {};
+  LOWS.forEach(function (r) { LOW[r.key] = r; });
+  const D = DATA.domains;
+
+  function ticks(lo, hi, step) { const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 0.01; v += step) out.push(v); return out; }
+  const METRICS = {
+    net: { title: 'Net approval rating, percentage points', sub: 'Approve minus disapprove. Dots are the individual polls behind Trump’s second-term line.', domain: D.net, ticks: ticks(D.net[0], D.net[1], 20), rankDomain: D.rank, rankTicks: ticks(D.rank[0], D.rank[1], 20), fmt: fmtNet, rankSub: 'Smoothed net approval at the same point in the term. Click a bar to add that presidency to the chart above.', sumKey: 'sm_net', better: 'desc', zero: true },
+    app: { title: 'Approval rating, percent of adults', sub: 'Share who approve of the president’s handling of the job. Dots are the individual polls behind Trump’s second-term line.', domain: D.app, ticks: ticks(D.app[0], D.app[1], 10), rankDomain: [0, 90], rankTicks: ticks(0, 90, 20), fmt: fmtPct, rankSub: 'Smoothed approval at the same point in the term. Click a bar to add that presidency to the chart above.', sumKey: 'sm_app', better: 'desc', zero: false },
+    dis: { title: 'Disapproval rating, percent of adults', sub: 'Share who disapprove. Dots are the individual polls behind Trump’s second-term line.', domain: D.dis, ticks: ticks(D.dis[0], D.dis[1], 10), rankDomain: [0, D.dis[1]], rankTicks: ticks(0, D.dis[1], 20), fmt: fmtPct, rankSub: 'Smoothed disapproval at the same point in the term, lowest first. Click a bar to add that presidency to the chart above.', sumKey: 'sm_dis', better: 'asc', zero: false }
+  };
+
+  let metric = 'net';
+  let pinned = ['Trump1', 'Biden'];
+  const slotOf = new Map();
+  slotOf.set('Trump1', 0); slotOf.set('Biden', 1);
+
+  function rnd(v) { return Math.sign(v) * Math.round(Math.abs(v)); }
+  function fmtNet(v) { if (v == null || isNaN(v)) return '–'; const r = rnd(v); if (r === 0) return '0'; return (r > 0 ? '+' : '−') + Math.abs(r); }
+  function fmtPct(v) { if (v == null || isNaN(v)) return '–'; return rnd(v) + '%'; }
+  function fmtDate(iso) { const p = iso.split('-').map(Number); const d = new Date(Date.UTC(p[0], p[1] - 1, p[2])); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); }
+  function colorOf(key) { if (key === SUBJECT) return 'var(--subject)'; if (slotOf.has(key)) return 'var(--slot-' + slotOf.get(key) + ')'; return 'var(--context)'; }
+  function lowsColor(key) { if (key === SUBJECT || slotOf.has(key)) return colorOf(key); return 'var(--lows-ctx)'; }
+  function isHighlighted(key) { return key === SUBJECT || slotOf.has(key); }
+  function freeSlot() { const used = new Set(slotOf.values()); for (let i = 0; i < MAX_PINNED; i++) if (!used.has(i)) return i; return null; }
+  function togglePin(key) {
+    if (key === SUBJECT) return;
+    if (slotOf.has(key)) { slotOf.delete(key); pinned = pinned.filter(function (k) { return k !== key; }); }
+    else {
+      if (pinned.length >= MAX_PINNED) { const oldest = pinned.shift(); slotOf.delete(oldest); }
+      slotOf.set(key, freeSlot()); pinned.push(key);
+    }
+    renderChips(); renderMain(); renderRank(); renderLows(); renderTables();
+  }
+  function valueAt(key, idx) { const arr = S[key][metric]; if (!arr || idx < 0 || idx >= arr.length) return null; return arr[idx]; }
+  function svgEl(name, attrs) { const el = document.createElementNS('http://www.w3.org/2000/svg', name); if (attrs) for (const k in attrs) el.setAttribute(k, attrs[k]); return el; }
+  function text(parent, x, y, str, cls, attrs) { const t = svgEl('text', Object.assign({ x: x, y: y, 'class': cls || '' }, attrs || {})); t.textContent = str; parent.appendChild(t); return t; }
+  function tipRow(tip, color, val, name) {
+    const row = document.createElement('div'); row.className = 'tt-row';
+    const k = document.createElement('span'); k.className = 'tt-key'; k.style.borderTopColor = color;
+    const v = document.createElement('span'); v.className = 'tt-val'; v.textContent = val;
+    const n = document.createElement('span'); n.className = 'tt-name'; n.textContent = name;
+    row.appendChild(k); row.appendChild(v); row.appendChild(n); tip.appendChild(row);
+  }
+  function tipNote(tip, str) { const n = document.createElement('div'); n.className = 'tt-note'; n.textContent = str; tip.appendChild(n); }
+  function placeTip(tip, wrap, clientX, clientY) {
+    const wr = wrap.getBoundingClientRect(); const tw = tip.offsetWidth || 220;
+    let left = clientX - wr.left + 14; if (left + tw > wr.width - 4) left = clientX - wr.left - tw - 14; if (left < 0) left = 4;
+    let top = clientY - wr.top + 12; const maxTop = wr.height - tip.offsetHeight - 4; if (top > maxTop) top = Math.max(0, maxTop);
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+
+  /* ---------- chips ---------- */
+  const chipsEl = document.getElementById('chips');
+  function renderChips() {
+    chipsEl.textContent = '';
+    ORDER.forEach(function (key) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip' + (key === SUBJECT ? ' subject' : '');
+      b.setAttribute('aria-pressed', isHighlighted(key) ? 'true' : 'false');
+      const k = document.createElement('span'); k.className = 'key';
+      if (isHighlighted(key)) k.style.borderTopColor = colorOf(key);
+      b.appendChild(k); b.appendChild(document.createTextNode(S[key].label));
+      if (key === SUBJECT) { b.title = 'Always shown'; b.setAttribute('aria-disabled', 'true'); }
+      else b.addEventListener('click', function () { togglePin(key); });
+      chipsEl.appendChild(b);
+    });
+  }
+
+  document.getElementById('metric').addEventListener('click', function (e) {
+    const btn = e.target.closest('button[data-metric]'); if (!btn) return;
+    metric = btn.dataset.metric;
+    document.querySelectorAll('#metric button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    renderMain(); renderRank();
+  });
+
+  /* ---------- main chart ---------- */
+  const mainWrap = document.getElementById('main-wrap');
+  const mainSvg = document.getElementById('main-svg');
+  const mainTip = document.getElementById('main-tip');
+  let mainState = null, hoverIdx = null;
+
+  function renderMain() {
+    const M = METRICS[metric];
+    document.getElementById('main-title').textContent = M.title;
+    document.getElementById('main-sub').textContent = M.sub;
+    const W = Math.max(320, mainWrap.clientWidth);
+    const narrow = W < 600;
+    const H = narrow ? 440 : 560;
+    const mg = { t: 30, r: narrow ? 108 : 172, b: 46, l: 40 };
+    const pw = W - mg.l - mg.r, ph = H - mg.t - mg.b;
+    const y0 = M.domain[0], y1 = M.domain[1];
+    const x = function (d) { return mg.l + (d / HORIZON) * pw; };
+    const y = function (v) { return mg.t + ((y1 - v) / (y1 - y0)) * ph; };
+    mainSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); mainSvg.setAttribute('width', W); mainSvg.setAttribute('height', H);
+    mainSvg.textContent = '';
+    if (M.zero) mainSvg.appendChild(svgEl('rect', { x: mg.l, y: y(0), width: pw, height: y(y0) - y(0), fill: 'var(--subject-wash)' }));
+    M.ticks.forEach(function (tv) {
+      const yy = y(tv); const isZero = M.zero && tv === 0;
+      mainSvg.appendChild(svgEl('line', { x1: mg.l, x2: mg.l + pw, y1: yy, y2: yy, stroke: isZero ? 'var(--baseline)' : 'var(--grid)', 'stroke-width': isZero ? 1.5 : 1 }));
+      text(mainSvg, mg.l - 8, yy + 4, M.zero ? fmtNet(tv) : String(tv), 'axis-text', { 'text-anchor': 'end' });
+    });
+    if (M.zero) { text(mainSvg, mg.l + pw * 0.12, y(0) - 6, 'Approve', 'zone-text'); text(mainSvg, mg.l + pw * 0.12, y(0) + 15, 'Disapprove', 'zone-text'); }
+    mainSvg.appendChild(svgEl('line', { x1: mg.l, x2: mg.l + pw, y1: mg.t + ph, y2: mg.t + ph, stroke: 'var(--baseline)', 'stroke-width': 1 }));
+    const stepM = HORIZON <= 1100 ? 3 : 6;
+    for (let m = 0; m * MONTH <= HORIZON + 0.1; m += stepM) {
+      const xx = x(m * MONTH);
+      mainSvg.appendChild(svgEl('line', { x1: xx, x2: xx, y1: mg.t + ph, y2: mg.t + ph + 5, stroke: 'var(--baseline)' }));
+      if (!narrow || m % (stepM * 2) === 0) text(mainSvg, xx, mg.t + ph + 19, String(m), 'axis-text', { 'text-anchor': 'middle' });
+    }
+    text(mainSvg, mg.l + pw, mg.t + ph + 36, 'Months in office', 'axis-title', { 'text-anchor': 'end' });
+    const ax = x(ANCHOR);
+    mainSvg.appendChild(svgEl('line', { x1: ax, x2: ax, y1: mg.t - 6, y2: mg.t + ph, stroke: 'var(--ink-2)', 'stroke-width': 1 }));
+    text(mainSvg, ax - 6, mg.t - 10, narrow ? 'Day ' + ANCHOR : 'Day ' + ANCHOR + ' · same point in every term', 'anchor-text', { 'text-anchor': 'end' });
+
+    const gCtx = svgEl('g'), gHl = svgEl('g'), gDots = svgEl('g'), gLab = svgEl('g');
+    function linePath(key) {
+      let dstr = '', started = false; const arr = S[key][metric];
+      for (let i = 0; i < GRID.length; i++) {
+        const v = arr[i]; if (v == null) { continue; }
+        if (key === SUBJECT && GRID[i] >= ANCHOR) continue;
+        dstr += (started ? 'L' : 'M') + x(GRID[i]).toFixed(1) + ' ' + y(v).toFixed(1); started = true;
+      }
+      if (key === SUBJECT && S[key].at) dstr += (started ? 'L' : 'M') + x(ANCHOR).toFixed(1) + ' ' + y(S[key].at[metric]).toFixed(1);
+      return dstr;
+    }
+    ORDER.forEach(function (key) { if (!isHighlighted(key)) gCtx.appendChild(svgEl('path', { d: linePath(key), 'class': 'ctx', 'data-key': key })); });
+    const hlKeys = pinned.concat([SUBJECT]);
+    hlKeys.forEach(function (key) { gHl.appendChild(svgEl('path', { d: linePath(key), 'class': 'hl' + (key === SUBJECT ? ' subject' : ''), stroke: colorOf(key), 'data-key': key })); });
+    (S[SUBJECT].polls || []).forEach(function (pl) {
+      const v = pl[metric]; if (pl.day > HORIZON || v < y0 || v > y1) return;
+      gDots.appendChild(svgEl('circle', { cx: x(pl.day), cy: y(v), r: 3.5, fill: 'var(--subject)', opacity: 0.32 }));
+    });
+    const labels = hlKeys.map(function (key) { const at = S[key].at; const v = at ? at[metric] : null; return { key: key, v: v, y: v == null ? null : y(v) }; }).filter(function (l) { return l.v != null; });
+    labels.sort(function (a, b) { return a.y - b.y; });
+    const minGap = 17; labels.forEach(function (l) { l.ly = l.y; });
+    for (let i = 1; i < labels.length; i++) if (labels[i].ly < labels[i - 1].ly + minGap) labels[i].ly = labels[i - 1].ly + minGap;
+    const bottom = mg.t + ph - 4;
+    for (let i = labels.length - 1; i >= 0; i--) { if (labels[i].ly > bottom) labels[i].ly = bottom; if (i < labels.length - 1 && labels[i].ly > labels[i + 1].ly - minGap) labels[i].ly = labels[i + 1].ly - minGap; }
+    labels.forEach(function (l) {
+      gLab.appendChild(svgEl('circle', { cx: ax, cy: l.y, r: 6, fill: 'var(--surface)' }));
+      gLab.appendChild(svgEl('circle', { cx: ax, cy: l.y, r: 4, fill: colorOf(l.key) }));
+      const lx = ax + 12;
+      if (Math.abs(l.ly - l.y) > 3) gLab.appendChild(svgEl('line', { x1: ax + 6, y1: l.y, x2: lx - 3, y2: l.ly, stroke: 'var(--baseline)', 'stroke-width': 1 }));
+      const t = svgEl('text', { x: lx, y: l.ly + 4, 'class': 'dlabel' });
+      t.appendChild(document.createTextNode(S[l.key].label + ' '));
+      const val = svgEl('tspan', { 'class': 'val' }); val.textContent = M.fmt(l.v); t.appendChild(val);
+      gLab.appendChild(t);
+    });
+    mainSvg.appendChild(gCtx); mainSvg.appendChild(gHl); mainSvg.appendChild(gDots); mainSvg.appendChild(gLab);
+    const gHover = svgEl('g'); mainSvg.appendChild(gHover);
+    mainSvg.appendChild(svgEl('rect', { x: mg.l, y: mg.t, width: pw, height: ph, fill: 'transparent', style: 'cursor: crosshair' }));
+    mainState = { W: W, H: H, mg: mg, pw: pw, ph: ph, x: x, y: y, gHover: gHover, gCtx: gCtx, M: M };
+    if (hoverIdx != null) showHover(hoverIdx, null, null);
+  }
+  function nearestContext(idx, py) {
+    if (py == null) return null; let best = null, bestD = 16;
+    ORDER.forEach(function (key) { if (isHighlighted(key)) return; const v = valueAt(key, idx); if (v == null) return; const dd = Math.abs(mainState.y(v) - py); if (dd < bestD) { bestD = dd; best = key; } });
+    return best;
+  }
+  function statusAt(key, d) { const s = S[key]; if (d < s.dmin) return 'no poll yet'; if (key === SUBJECT) return 'no polls yet'; return 'term over'; }
+  function showHover(idx, py, clientPt) {
+    const st = mainState; if (!st) return; hoverIdx = idx;
+    const ctxKey = nearestContext(idx, py);
+    st.gCtx.querySelectorAll('path').forEach(function (p) { p.classList.toggle('hover', p.dataset.key === ctxKey); });
+    st.gHover.textContent = '';
+    const xx = st.x(GRID[idx]);
+    st.gHover.appendChild(svgEl('line', { x1: xx, x2: xx, y1: st.mg.t, y2: st.mg.t + st.ph, stroke: 'var(--ink-2)', 'stroke-width': 1, 'stroke-opacity': 0.6 }));
+    mainTip.textContent = '';
+    const head = document.createElement('div'); head.className = 'tt-head';
+    head.textContent = 'Day ' + GRID[idx] + ' · ' + (GRID[idx] / MONTH).toFixed(1) + ' months in office'; mainTip.appendChild(head);
+    [SUBJECT].concat(pinned.slice().reverse()).forEach(function (key) {
+      const v = valueAt(key, idx);
+      if (v != null) { st.gHover.appendChild(svgEl('circle', { cx: xx, cy: st.y(v), r: 6, fill: 'var(--surface)' })); st.gHover.appendChild(svgEl('circle', { cx: xx, cy: st.y(v), r: 4, fill: colorOf(key) })); }
+      tipRow(mainTip, colorOf(key), v == null ? statusAt(key, GRID[idx]) : st.M.fmt(v), S[key].label);
+    });
+    if (ctxKey) {
+      const v = valueAt(ctxKey, idx);
+      st.gHover.appendChild(svgEl('circle', { cx: xx, cy: st.y(v), r: 6, fill: 'var(--surface)' })); st.gHover.appendChild(svgEl('circle', { cx: xx, cy: st.y(v), r: 4, fill: 'var(--context-hover)' }));
+      const dv = document.createElement('div'); dv.className = 'tt-div'; mainTip.appendChild(dv);
+      tipRow(mainTip, 'var(--context-hover)', st.M.fmt(v), S[ctxKey].label + ' (nearest grey line)');
+    } else tipNote(mainTip, 'Move the pointer onto a grey line to name it.');
+    mainTip.hidden = false;
+    const wrapW = mainWrap.clientWidth, tipW = mainTip.offsetWidth || 200, scale = wrapW / st.W;
+    let left = xx * scale + 14; if (left + tipW > wrapW - 4) left = xx * scale - tipW - 14; if (left < 0) left = 4;
+    let top = (py != null ? py : st.mg.t + 20) * scale - 10; if (top < 0) top = 0;
+    const maxTop = mainWrap.clientHeight - mainTip.offsetHeight - 4; if (top > maxTop) top = Math.max(0, maxTop);
+    mainTip.style.left = left + 'px'; mainTip.style.top = top + 'px';
+  }
+  function hideHover() { hoverIdx = null; if (mainState) { mainState.gHover.textContent = ''; mainState.gCtx.querySelectorAll('path.hover').forEach(function (p) { p.classList.remove('hover'); }); } mainTip.hidden = true; }
+  mainSvg.addEventListener('pointermove', function (e) {
+    if (!mainState) return; const rect = mainSvg.getBoundingClientRect(); const sx = mainState.W / rect.width;
+    const px = (e.clientX - rect.left) * sx, py = (e.clientY - rect.top) * sx; const st = mainState;
+    if (px < st.mg.l - 4 || px > st.mg.l + st.pw + 4 || py < st.mg.t - 4 || py > st.mg.t + st.ph + 4) { hideHover(); return; }
+    let idx = Math.round((((px - st.mg.l) / st.pw) * HORIZON) / STEP); idx = Math.max(0, Math.min(GRID.length - 1, idx));
+    showHover(idx, py);
+  });
+  mainSvg.addEventListener('pointerleave', hideHover);
+  mainSvg.addEventListener('keydown', function (e) {
+    if (!mainState) return; let idx = hoverIdx == null ? ANCHOR_IDX : hoverIdx;
+    if (e.key === 'ArrowLeft') idx = Math.max(0, idx - 1); else if (e.key === 'ArrowRight') idx = Math.min(GRID.length - 1, idx + 1);
+    else if (e.key === 'Home') idx = 0; else if (e.key === 'End') idx = GRID.length - 1; else if (e.key === 'Escape') { hideHover(); return; } else return;
+    e.preventDefault(); const v = valueAt(SUBJECT, idx); showHover(idx, v == null ? null : mainState.y(v));
+  });
+  mainSvg.addEventListener('blur', hideHover);
+
+  /* ---------- ranked bars ---------- */
+  const rankWrap = document.getElementById('rank-wrap'), rankSvg = document.getElementById('rank-svg'), rankTip = document.getElementById('rank-tip');
+  function barPath(x0, x1, yy, h, r) {
+    const len = Math.abs(x1 - x0), rr = Math.min(r, len, h / 2);
+    if (x1 >= x0) return 'M' + x0 + ' ' + yy + ' H' + (x1 - rr) + ' Q' + x1 + ' ' + yy + ' ' + x1 + ' ' + (yy + rr) + ' V' + (yy + h - rr) + ' Q' + x1 + ' ' + (yy + h) + ' ' + (x1 - rr) + ' ' + (yy + h) + ' H' + x0 + ' Z';
+    return 'M' + x0 + ' ' + yy + ' H' + (x1 + rr) + ' Q' + x1 + ' ' + yy + ' ' + x1 + ' ' + (yy + rr) + ' V' + (yy + h - rr) + ' Q' + x1 + ' ' + (yy + h) + ' ' + (x1 + rr) + ' ' + (yy + h) + ' H' + x0 + ' Z';
+  }
+  function renderRank() {
+    const M = METRICS[metric];
+    document.getElementById('rank-sub').textContent = M.rankSub;
+    const rows = DATA.summary.filter(function (r) { return r.in_office; }).sort(function (a, b) { return M.better === 'desc' ? b[M.sumKey] - a[M.sumKey] : a[M.sumKey] - b[M.sumKey]; });
+    const W = Math.max(320, rankWrap.clientWidth), narrow = W < 600, rowH = 27, barH = 16;
+    const mg = { t: 22, b: 30, l: narrow ? 124 : 178, r: 54 };
+    const H = mg.t + rows.length * rowH + mg.b, pw = W - mg.l - mg.r;
+    const d0 = M.rankDomain[0], d1 = M.rankDomain[1];
+    const x = function (v) { return mg.l + ((v - d0) / (d1 - d0)) * pw; };
+    rankSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); rankSvg.setAttribute('width', W); rankSvg.setAttribute('height', H);
+    rankSvg.textContent = '';
+    M.rankTicks.forEach(function (tv) {
+      const xx = x(tv);
+      rankSvg.appendChild(svgEl('line', { x1: xx, x2: xx, y1: mg.t - 4, y2: mg.t + rows.length * rowH, stroke: tv === 0 ? 'var(--baseline)' : 'var(--grid)', 'stroke-width': tv === 0 ? 1.5 : 1 }));
+      text(rankSvg, xx, mg.t + rows.length * rowH + 18, M.zero ? fmtNet(tv) : String(tv), 'axis-text', { 'text-anchor': 'middle' });
+    });
+    rows.forEach(function (r, i) {
+      const yy = mg.t + i * rowH, cy = yy + rowH / 2, v = r[M.sumKey];
+      const lab = text(rankSvg, mg.l - 10, cy + 4, r.label + ' ', 'rank-label', { 'text-anchor': 'end' });
+      const ps = svgEl('tspan', { 'class': 'rank-party' }); ps.textContent = r.party; lab.appendChild(ps);
+      if (r.key === SUBJECT) lab.setAttribute('font-weight', '700');
+      const base = M.zero ? 0 : d0;
+      rankSvg.appendChild(svgEl('path', { d: barPath(x(base), x(v), cy - barH / 2, barH, 4), fill: colorOf(r.key), 'class': 'rank-bar', 'data-key': r.key }));
+      text(rankSvg, x(v) + (v >= base ? 7 : -7), cy + 4, M.fmt(v), 'rank-val', { 'text-anchor': v >= base ? 'start' : 'end' });
+      const hit = svgEl('rect', { x: 0, y: yy, width: W, height: rowH, fill: 'transparent', 'class': 'rank-hit', 'data-key': r.key, style: 'cursor:pointer' });
+      hit.setAttribute('tabindex', '0'); hit.setAttribute('role', 'button');
+      hit.setAttribute('aria-label', r.label + ', ' + M.fmt(v) + '. Press Enter to add to the comparison chart.');
+      rankSvg.appendChild(hit);
+    });
+  }
+  function rankTooltip(key, cx, cy) {
+    const r = SUM[key]; rankTip.textContent = '';
+    const head = document.createElement('div'); head.className = 'tt-head'; head.textContent = r.label + ' · day ' + ANCHOR + ' fell on ' + r.anchor_date; rankTip.appendChild(head);
+    tipRow(rankTip, colorOf(key), fmtNet(r.sm_net), 'net approval, smoothed');
+    tipRow(rankTip, colorOf(key), fmtPct(r.sm_app), 'approve');
+    tipRow(rankTip, colorOf(key), fmtPct(r.sm_dis), 'disapprove');
+    tipNote(rankTip, 'Nearest poll ' + r.np_start + (r.np_end !== r.np_start ? ' to ' + r.np_end : '') + ', ' + r.np_app + '% approve, ' + r.np_dis + '% disapprove (' + fmtNet(r.np_net) + '), ' + r.np_pollster + '.');
+    rankTip.hidden = false; placeTip(rankTip, rankWrap, cx, cy);
+  }
+  function lift(svg, sel, key) { svg.querySelectorAll(sel).forEach(function (b) { b.classList.toggle('lift', b.dataset.key === key); }); }
+  rankSvg.addEventListener('pointermove', function (e) { const hit = e.target.closest('.rank-hit'); if (!hit) { rankTip.hidden = true; lift(rankSvg, '.rank-bar', null); return; } lift(rankSvg, '.rank-bar', hit.dataset.key); rankTooltip(hit.dataset.key, e.clientX, e.clientY); });
+  rankSvg.addEventListener('pointerleave', function () { rankTip.hidden = true; lift(rankSvg, '.rank-bar', null); });
+  rankSvg.addEventListener('click', function (e) { const hit = e.target.closest('.rank-hit'); if (hit) togglePin(hit.dataset.key); });
+  rankSvg.addEventListener('keydown', function (e) { const hit = e.target.closest('.rank-hit'); if (!hit) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePin(hit.dataset.key); } });
+  rankSvg.addEventListener('focusin', function (e) { const hit = e.target.closest('.rank-hit'); if (!hit) return; const b = hit.getBoundingClientRect(); lift(rankSvg, '.rank-bar', hit.dataset.key); rankTooltip(hit.dataset.key, b.left + 200, b.top + 10); });
+  rankSvg.addEventListener('focusout', function () { rankTip.hidden = true; lift(rankSvg, '.rank-bar', null); });
+
+  /* ---------- lows chart ---------- */
+  const lowsWrap = document.getElementById('lows-wrap'), lowsSvg = document.getElementById('lows-svg'), lowsTip = document.getElementById('lows-tip');
+  function renderLows() {
+    const W = Math.max(320, lowsWrap.clientWidth), narrow = W < 680, rowH = 27;
+    const mg = { t: 34, b: 30, l: narrow ? 118 : 160, r: narrow ? 16 : 262 };
+    const H = mg.t + LOWS.length * rowH + mg.b, pw = W - mg.l - mg.r;
+    const d0 = D.lows[0], d1 = D.lows[1];
+    const x = function (v) { return mg.l + ((v - d0) / (d1 - d0)) * pw; };
+    lowsSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); lowsSvg.setAttribute('width', W); lowsSvg.setAttribute('height', H);
+    lowsSvg.textContent = '';
+    ticks(d0, d1, 20).forEach(function (tv) {
+      const xx = x(tv);
+      lowsSvg.appendChild(svgEl('line', { x1: xx, x2: xx, y1: mg.t - 6, y2: mg.t + LOWS.length * rowH, stroke: tv === 0 ? 'var(--baseline)' : 'var(--grid)', 'stroke-width': tv === 0 ? 1.5 : 1 }));
+      text(lowsSvg, xx, mg.t + LOWS.length * rowH + 18, fmtNet(tv), 'axis-text', { 'text-anchor': 'middle' });
+    });
+    const lx = mg.l;
+    lowsSvg.appendChild(svgEl('circle', { cx: lx + 5, cy: mg.t - 20, r: 4.5, fill: 'var(--lows-ctx)' }));
+    text(lowsSvg, lx + 14, mg.t - 16, narrow ? 'Lowest smoothed' : 'Lowest smoothed reading', 'legend-text');
+    const ox = lx + (narrow ? 120 : 168);
+    lowsSvg.appendChild(svgEl('circle', { cx: ox, cy: mg.t - 20, r: 4, fill: 'var(--surface)', stroke: 'var(--lows-ctx)', 'stroke-width': 1.6 }));
+    text(lowsSvg, ox + 9, mg.t - 16, narrow ? 'Worst poll' : 'Single worst poll', 'legend-text');
+    if (!narrow) text(lowsSvg, mg.l + pw + 12, mg.t - 16, 'Worst single poll, and when', 'legend-text');
+    LOWS.forEach(function (r, i) {
+      const yy = mg.t + i * rowH, cy = yy + rowH / 2, c = lowsColor(r.key), hl = isHighlighted(r.key);
+      const lab = text(lowsSvg, mg.l - 10, cy + 4, r.label + ' ', 'rank-label', { 'text-anchor': 'end' });
+      const ps = svgEl('tspan', { 'class': 'rank-party' }); ps.textContent = r.party; lab.appendChild(ps);
+      if (r.key === SUBJECT) lab.setAttribute('font-weight', '700');
+      const xa = x(r.sm_low), xb = x(r.worst_net);
+      const g = svgEl('g', { 'class': 'low-mark', 'data-key': r.key });
+      g.appendChild(svgEl('line', { x1: xa, x2: xb, y1: cy, y2: cy, stroke: c, 'stroke-width': 2, 'stroke-opacity': hl ? 1 : 0.6 }));
+      g.appendChild(svgEl('circle', { cx: xb, cy: cy, r: 4.5, fill: 'var(--surface)', stroke: c, 'stroke-width': 1.8 }));
+      g.appendChild(svgEl('circle', { cx: xa, cy: cy, r: 5.5, fill: c }));
+      lowsSvg.appendChild(g);
+      const right = xa > xb && r.sm_low < 30;
+      text(lowsSvg, right ? xa + 10 : Math.min(xa, xb) - 10, cy + 4, fmtNet(r.sm_low), 'rank-val', { 'text-anchor': right ? 'start' : 'end' });
+      if (!narrow) text(lowsSvg, mg.l + pw + 12, cy + 4, r.worst_app + '/' + r.worst_dis + ' (' + fmtNet(r.worst_net) + '), ' + r.worst_date + ', mo ' + rnd(r.worst_month), 'low-note');
+      const hit = svgEl('rect', { x: 0, y: yy, width: W, height: rowH, fill: 'transparent', 'class': 'low-hit', 'data-key': r.key, style: 'cursor:pointer' });
+      hit.setAttribute('tabindex', '0'); hit.setAttribute('role', 'button');
+      hit.setAttribute('aria-label', r.label + ', lowest smoothed ' + fmtNet(r.sm_low) + ', worst poll ' + fmtNet(r.worst_net) + '. Press Enter to add to the charts above.');
+      lowsSvg.appendChild(hit);
+    });
+  }
+  function lowsTooltip(key, cx, cy) {
+    const r = LOW[key]; lowsTip.textContent = '';
+    const head = document.createElement('div'); head.className = 'tt-head'; head.textContent = r.label; lowsTip.appendChild(head);
+    tipRow(lowsTip, lowsColor(key), fmtNet(r.sm_low), 'lowest smoothed, ' + r.sm_low_date + ' (month ' + rnd(r.sm_low_month) + ')');
+    tipRow(lowsTip, lowsColor(key), fmtNet(r.worst_net), 'worst poll, ' + r.worst_date + ' (month ' + rnd(r.worst_month) + ')');
+    tipNote(lowsTip, r.worst_app + '% approve, ' + r.worst_dis + '% disapprove, ' + r.worst_pollster + (r.worst_ties > 0 ? '. Tied by ' + r.worst_ties + ' other poll' + (r.worst_ties > 1 ? 's' : '') + '.' : '.'));
+    lowsTip.hidden = false; placeTip(lowsTip, lowsWrap, cx, cy);
+  }
+  lowsSvg.addEventListener('pointermove', function (e) { const hit = e.target.closest('.low-hit'); if (!hit) { lowsTip.hidden = true; lift(lowsSvg, '.low-mark', null); return; } lift(lowsSvg, '.low-mark', hit.dataset.key); lowsTooltip(hit.dataset.key, e.clientX, e.clientY); });
+  lowsSvg.addEventListener('pointerleave', function () { lowsTip.hidden = true; lift(lowsSvg, '.low-mark', null); });
+  lowsSvg.addEventListener('click', function (e) { const hit = e.target.closest('.low-hit'); if (hit) togglePin(hit.dataset.key); });
+  lowsSvg.addEventListener('keydown', function (e) { const hit = e.target.closest('.low-hit'); if (!hit) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePin(hit.dataset.key); } });
+  lowsSvg.addEventListener('focusin', function (e) { const hit = e.target.closest('.low-hit'); if (!hit) return; const b = hit.getBoundingClientRect(); lift(lowsSvg, '.low-mark', hit.dataset.key); lowsTooltip(hit.dataset.key, b.left + 200, b.top + 10); });
+  lowsSvg.addEventListener('focusout', function () { lowsTip.hidden = true; lift(lowsSvg, '.low-mark', null); });
+
+  /* ---------- tables ---------- */
+  function cell(tr, val, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = val; tr.appendChild(td); return td; }
+  function nameCell(tr, r, extra) {
+    const td = cell(tr, '', 'l name'); const sw = document.createElement('span'); sw.className = 'swatch'; sw.style.background = colorOf(r.key);
+    td.appendChild(sw); td.appendChild(document.createTextNode(r.label));
+    const ps = document.createElement('span'); ps.className = 'party'; ps.textContent = r.party + (extra ? ' · ' + extra : ''); td.appendChild(ps);
+  }
+  function renderTables() {
+    const tb = document.querySelector('#summary-table tbody'); tb.textContent = '';
+    const rows = DATA.summary.slice().sort(function (a, b) { if (a.in_office !== b.in_office) return a.in_office ? -1 : 1; return (b.sm_net == null ? -999 : b.sm_net) - (a.sm_net == null ? -999 : a.sm_net); });
+    rows.forEach(function (r) {
+      const tr = document.createElement('tr'); if (r.key === SUBJECT) tr.className = 'subject';
+      cell(tr, r.in_office ? String(r.rank) : '–', 'l'); nameCell(tr, r, r.note);
+      cell(tr, r.anchor_date, 'l');
+      if (r.in_office) { cell(tr, fmtPct(r.sm_app)); cell(tr, fmtPct(r.sm_dis)); cell(tr, fmtNet(r.sm_net)); }
+      else { cell(tr, 'term over', 'dim'); cell(tr, '', 'dim'); cell(tr, '', 'dim'); }
+      cell(tr, r.np_start + (r.np_end !== r.np_start ? ' to ' + r.np_end : ''), 'l');
+      cell(tr, r.np_app + ' / ' + r.np_dis + (r.np_uns != null ? ' (' + r.np_uns + ' unsure)' : ''));
+      cell(tr, fmtNet(r.first_net) + ' (' + r.first_app + '/' + r.first_dis + ')');
+      cell(tr, r.in_office ? fmtNet(r.sm_net - r.first_net) : '–');
+      cell(tr, fmtNet(r.min_net));
+      tb.appendChild(tr);
+    });
+    const lt = document.querySelector('#lows-table tbody'); lt.textContent = '';
+    LOWS.forEach(function (r) {
+      const tr = document.createElement('tr'); if (r.key === SUBJECT) tr.className = 'subject';
+      nameCell(tr, { key: r.key, label: r.label, party: r.party });
+      cell(tr, fmtNet(r.sm_low)); cell(tr, r.sm_low_date, 'l'); cell(tr, fmtNet(r.worst_net));
+      cell(tr, r.worst_app + ' / ' + r.worst_dis); cell(tr, r.worst_date + (r.worst_ties > 0 ? ' (+' + r.worst_ties + ' tied)' : ''), 'l');
+      cell(tr, String(rnd(r.worst_month))); cell(tr, r.worst_pollster, 'l'); cell(tr, String(r.n));
+      lt.appendChild(tr);
+    });
+    const head = document.getElementById('traj-head'); head.textContent = '';
+    const marks = []; for (let m = 3; m * MONTH < ANCHOR - 10; m += 3) marks.push({ label: m + ' mo', day: Math.round(m * MONTH) });
+    marks.push({ label: 'Day ' + ANCHOR, day: ANCHOR });
+    ['Presidency', 'First poll'].concat(marks.map(function (m) { return m.label; })).forEach(function (h, i) { const th = document.createElement('th'); if (i === 0) th.className = 'l'; th.textContent = h; head.appendChild(th); });
+    const tt = document.querySelector('#traj-table tbody'); tt.textContent = '';
+    rows.forEach(function (r) {
+      const tr = document.createElement('tr'); if (r.key === SUBJECT) tr.className = 'subject';
+      cell(tr, r.label, 'l name'); cell(tr, fmtNet(r.first_net));
+      marks.forEach(function (m) { const v = m.day === ANCHOR ? (S[r.key].at ? S[r.key].at.net : null) : S[r.key].net[Math.round(m.day / STEP)]; cell(tr, v == null ? '–' : fmtNet(v)); });
+      tt.appendChild(tr);
+    });
+    const pt = document.querySelector('#pollster-table tbody'); pt.textContent = '';
+    DATA.pollsters.forEach(function (p) { const tr = document.createElement('tr'); cell(tr, p.name, 'l'); cell(tr, String(p.n)); pt.appendChild(tr); });
+    const lg = document.querySelector('#log-table tbody'); lg.textContent = '';
+    const hist = DATA.history.slice();
+    hist.forEach(function (h, i) { h._chg = i > 0 ? Number(h.net) - Number(hist[i - 1].net) : null; });
+    hist.reverse().forEach(function (h) {
+      const tr = document.createElement('tr');
+      cell(tr, fmtDate(h.run_cutoff), 'l'); cell(tr, fmtDate(h.as_of), 'l'); cell(tr, String(h.anchor_day));
+      cell(tr, fmtNet(Number(h.net))); cell(tr, h._chg == null ? '–' : fmtNet(h._chg));
+      cell(tr, fmtPct(Number(h.approve))); cell(tr, fmtPct(Number(h.disapprove)));
+      cell(tr, h.rank + ' of ' + h.n_ranked); cell(tr, String(h.n_polls_t2)); cell(tr, fmtNet(Number(h.low_smoothed)));
+      cell(tr, h.note || '', 'l dim');
+      lg.appendChild(tr);
+    });
+  }
+
+  function renderAll() { renderChips(); renderMain(); renderRank(); renderLows(); renderTables(); }
+  renderAll();
+  let rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { renderMain(); renderRank(); renderLows(); }, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { renderMain(); renderRank(); renderLows(); });
+})();
+</script>
