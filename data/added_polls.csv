@@ -1,0 +1,9 @@
+pollster,start,end,released,population,sample,approve,disapprove,unsure,unsure_note,source_url,added_on
+Focaldata,2026-10-16,2026-10-20,2026-10-25,adults,1845,34,59,7,unsure or neither in data tables,https://landing.focaldata.com/hubfs/Marketing%20content/Focaldata_US_Midterms_Poll_Oct2026_wave2_all.xlsx,2026-11-02
+CBS News/YouGov,2026-10-21,2026-10-23,2026-10-25,adults,2355,39,61,0,no unsure option reported,https://assets1.cbsnewsstatic.com/hub/cms/prod_cms_alt/file/2026/10/25/8ad451c3-2d1f-4f7f-a3c8-97f923271e92/cbsnews_20261025_sun.pdf,2026-11-02
+Reuters/Ipsos,2026-10-22,2026-10-26,2026-10-26,adults,1679,32,66,2,skipped,https://www.ipsos.com/sites/default/files/ct/news/documents/2026-10/Reuters%20Ipsos%20October%20Core%20Political%20Topline%2010.26%20release.pdf,2026-11-02
+Issues & Insights/TIPP,2026-10-27,2026-10-30,2026-11-02,adults,1480,41,51,8,not sure,https://tippinsights.com/trumps-voter-approval-strengthens-but-deep-divisions-among-voters-remain-i-i-tipp-poll/,2026-11-02
+Reuters/Ipsos,2026-10-29,2026-11-02,2026-11-02,adults,1765,32,64,3,skipped,https://www.ipsos.com/sites/default/files/ct/news/documents/2026-11/Reuters%20Ipsos%20November%20Midterm%20Survey%20Topline%20full.pdf,2026-11-16
+Focaldata,2026-10-30,2026-11-01,2026-11-02,adults,2444,33,61,6,unsure or neither in data tables,https://landing.focaldata.com/hubfs/Marketing%20content/Focaldata_US_Midterms_Poll_Nov2026_all.xlsx,2026-11-16
+Reuters/Ipsos,2026-11-06,2026-11-09,2026-11-09,adults,1705,32,65,3,skipped,https://www.ipsos.com/sites/default/files/ct/news/documents/2026-11/Reuters%20Ipsos%20Post%20Election%20November%20Survey%20Topline.pdf,2026-11-16
+Economist/YouGov,2026-11-09,2026-11-11,2026-11-13,adult citizens,1685,32,63,5,not sure,https://d3nkl3psvxxpe9.cloudfront.net/documents/econtoplines_5o8tkY1.pdf,2026-11-16

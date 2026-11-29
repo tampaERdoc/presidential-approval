@@ -1,0 +1,43 @@
+{
+  "built_on": "2026-11-16",
+  "cutoff": "2026-11-16",
+  "as_of": "2026-11-11",
+  "anchor_day": 660,
+  "n_polls_t2": 65,
+  "net": -29.4,
+  "approve": 33.1,
+  "disapprove": 62.5,
+  "rank": 16,
+  "n_ranked": 16,
+  "change_since_last": -1.8,
+  "next_lowest": [
+    {
+      "label": "Trump 2017",
+      "net": -14.7
+    },
+    {
+      "label": "Biden 2021",
+      "net": -14.4
+    },
+    {
+      "label": "Reagan 1981",
+      "net": -6.5
+    }
+  ],
+  "lowest_smoothed": -29.4,
+  "lowest_smoothed_date": "Nov 2026",
+  "worst_poll": {
+    "net": -38,
+    "approve": 29,
+    "disapprove": 67,
+    "pollster": "AM Research Group",
+    "start": "2026-10-16",
+    "end": "2026-10-20",
+    "tied_with": 1
+  },
+  "lowest_rank_among_16": 13,
+  "excluded_rows": 2,
+  "warnings": [
+    "Biden 2/1/2024 end date '2/20/224' unreadable, used start date"
+  ]
+}

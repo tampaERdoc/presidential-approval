@@ -1,0 +1,17 @@
+key,label,party,sm_low,sm_low_date,sm_low_month,worst_net,worst_app,worst_dis,worst_date,worst_month,worst_pollster,worst_ties,first_poll,last_poll,n
+FDR,Roosevelt 1941–43,D,42.6,Jul 1941,6.0,39,65,26,Aug 1941,6.9,Gallup,0,1941-07-22,1943-12-15,20
+Kennedy,Kennedy,D,27.3,Nov 1963,33.7,27,56,29,Sep 1963,31.8,Gallup,0,1961-02-10,1963-11-08,40
+Eisenhower,Eisenhower,R,19.3,Apr 1958,62.4,12,48,36,Mar 1958,62.2,Gallup,0,1953-02-01,1960-12-08,119
+Ford,Ford,R,-3.8,Mar 1975,6.7,-7,38,45,Mar 1975,6.9,Gallup,2,1974-08-16,1976-12-10,36
+Clinton,Clinton,D,-8.5,Sep 1994,19.6,-15,39,54,Sep 1994,19.5,Gallup,0,1993-01-24,2001-01-10,216
+Johnson,Johnson,D,-10.7,Aug 1968,56.9,-17,35,52,Aug 1968,56.6,Gallup,0,1963-12-05,1969-01-01,83
+Obama,Obama,D,-11.2,Sep 2014,68.0,-14,40,54,Mar 2014,61.7,Gallup,3,2009-01-19,2017-01-16,418
+Reagan,Reagan,R,-14.2,Jan 1983,24.2,-21,35,56,Jan 1983,24.3,Gallup,0,1981-01-30,1988-12-27,135
+Biden,Biden,D,-20.4,Nov 2023,33.6,-22,36,58,Jul 2024,41.7,Gallup,3,2021-01-21,2025-01-02,50
+Bush41,G.H.W. Bush,R,-20.9,Aug 1992,42.3,-31,29,60,Jul 1992,42.3,Gallup,0,1989-01-24,1993-01-08,113
+Trump1,"Trump, 1st term",R,-25.1,Jan 2021,47.7,-28,34,62,Jan 2021,47.7,Gallup,0,2017-01-20,2021-01-04,141
+Carter,Carter,D,-25.4,Jul 1979,29.6,-31,28,59,Jun 1979,29.3,Gallup,0,1977-02-04,1980-12-05,91
+Trump2,"Trump, 2nd term",R,-29.4,Nov 2026,21.7,-38,29,67,Oct 2026,20.9,AM Research Group,1,2025-01-21,2026-11-09,65
+Bush43,G.W. Bush,R,-39.2,Oct 2008,93.0,-46,25,71,Oct 2008,92.7,Gallup,0,2001-02-01,2009-01-09,282
+Truman,Truman,D,-40.4,Jan 1952,81.3,-44,23,67,Jan 1952,80.9,Gallup,0,1945-06-01,1952-12-11,68
+Nixon,Nixon,R,-40.6,Aug 1974,66.4,-42,24,66,Aug 1974,66.4,Gallup,0,1969-01-23,1974-08-02,95

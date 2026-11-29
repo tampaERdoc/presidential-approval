@@ -1,0 +1,10 @@
+run_cutoff,as_of,anchor_day,n_polls_t2,net,approve,disapprove,rank,n_ranked,low_smoothed,low_smoothed_date,worst_poll_net,worst_poll,built_on,note
+2026-09-14,2026-09-14,602,47,-25.9,35.8,61.7,16,16,-26.7,Aug 2026,-34,33/67 AP-NORC Apr 2026,2026-10-26,"backfilled Oct 26, 2026"
+2026-09-21,2026-09-20,608,48,-27.7,34.9,62.6,16,16,-27.7,Sep 2026,-34,33/67 AP-NORC Apr 2026,2026-10-26,"backfilled Oct 26, 2026"
+2026-09-28,2026-09-28,616,49,-31.5,33.5,64.9,16,16,-31.5,Sep 2026,-38,31/69 AP-NORC Sep 2026,2026-10-26,"backfilled Oct 26, 2026"
+2026-10-05,2026-10-05,623,51,-25.7,34.5,60.2,16,16,-26.9,Aug 2026,-38,31/69 AP-NORC Sep 2026,2026-10-26,"backfilled Oct 26, 2026"
+2026-10-12,2026-10-12,630,52,-26.4,34.5,60.9,16,16,-27.0,Aug 2026,-38,31/69 AP-NORC Sep 2026,2026-10-26,"backfilled Oct 26, 2026"
+2026-10-19,2026-10-19,637,56,-30.7,33.1,63.8,16,16,-30.7,Oct 2026,-38,31/69 AP-NORC Sep 2026,2026-10-26,"backfilled Oct 26, 2026"
+2026-10-26,2026-10-20,638,57,-32.1,32.3,64.4,16,16,-32.1,Oct 2026,-38,29/67 AM Research Group Oct 2026,2026-10-26,first weekly build
+2026-11-02,2026-10-30,648,61,-27.6,34.3,61.9,16,16,-28.0,Oct 2026,-38,29/67 AM Research Group Oct 2026,2026-11-02,"weekly update, adds 4 polls the project had not yet listed"
+2026-11-16,2026-11-11,660,65,-29.4,33.1,62.5,16,16,-29.4,Nov 2026,-38,29/67 AM Research Group Oct 2026,2026-11-16,"weekly update, includes 8 polls the project had not yet listed, 4 of them new this week"
